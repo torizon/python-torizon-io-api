@@ -5,7 +5,7 @@
 
 This package contains a set of utilities to help make requests to the Torizon IO API.
 
-If you want to know more about check [Toradex IO API specification](https://app.torizon.io/api/docs/torizon-openapi.yaml).
+If you want to know more about check [Toradex IO API specification](https://app.torizon.io/api/docs-2.0/torizon-2.0-openapi.yaml).
 
 ## Development Prerequisites
 
@@ -23,16 +23,17 @@ pipx install poetry
 ### Generate OpenAPI client
 
 ```bash
-docker \
-    run \
-    --rm \
-    -v ${PWD}:/local \
-    --user 1000:1000 \
-    openapitools/openapi-generator-cli \
-    generate -i /local/torizon-openapi.yaml -g python -o /local/generated \
-    --additional-properties packageName=torizon_io_api \
-    --additional-properties packageVersion=x.x.x \
-    --additional-properties projectName=torizon-io-api
+docker run --rm \
+  -v "$ROOT:/local" \
+  --user 1000:1000 \
+  openapitools/openapi-generator-cli:latest \
+  generate \
+  -i /local/torizon-2.0-openapi.yaml \
+  -g python \
+  -o /local/generated \
+  --additional-properties packageName=torizon_io_api \
+  --additional-properties packageVersion=x.x.x \
+  --additional-properties projectName=phobos-torizon-io-api
 ```
 
 > ⚠️ **Warning:** </br>
