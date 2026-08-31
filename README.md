@@ -32,6 +32,11 @@ VERSION=x.x.x ./generate.sh
 > ⚠️ **Warning:** </br>
 > Replace `x.x.x` with the desired version.
 
+The specification is OpenAPI 3.1 and describes nullable free-form values as
+`anyOf: [{}, {type: 'null'}]`, which the Python generator turns into references
+to an `AnyOf` model it never defines. `normalize_spec.py` rewrites those schemas
+to the equivalent free-form `{}` before the client is generated.
+
 ### Build package
 
 ```bash

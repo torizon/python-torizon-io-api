@@ -9,6 +9,8 @@ VERSION="${VERSION:-$(sed -n 's/^version = "\(.*\)"/\1/p' generated/pyproject.to
 
 curl -sSfL "$SPEC_URL" -o torizon-openapi.yaml
 
+./normalize_spec.py torizon-openapi.yaml
+
 rm -rf generated
 docker run --rm \
     -v "$PWD:/local" \
