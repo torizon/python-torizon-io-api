@@ -22,17 +22,11 @@ pipx install poetry
 
 ### Generate OpenAPI client
 
+`generate.sh` fetches the specification and regenerates `generated/` with the
+given version, defaulting to the one already set in `generated/pyproject.toml`:
+
 ```bash
-docker \
-    run \
-    --rm \
-    -v ${PWD}:/local \
-    --user 1000:1000 \
-    openapitools/openapi-generator-cli \
-    generate -i /local/torizon-openapi.yaml -g python -o /local/generated \
-    --additional-properties packageName=torizon_io_api \
-    --additional-properties packageVersion=x.x.x \
-    --additional-properties projectName=torizon-io-api
+VERSION=x.x.x ./generate.sh
 ```
 
 > ⚠️ **Warning:** </br>
