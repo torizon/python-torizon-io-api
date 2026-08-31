@@ -71,6 +71,11 @@ class DevicePackagesSearchParams(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name_contains (nullable) is None
+        # and model_fields_set contains the field
+        if self.name_contains is None and "name_contains" in self.model_fields_set:
+            _dict['nameContains'] = None
+
         return _dict
 
     @classmethod

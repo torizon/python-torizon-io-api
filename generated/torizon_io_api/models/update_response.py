@@ -80,6 +80,21 @@ class UpdateResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of device_result
         if self.device_result:
             _dict['deviceResult'] = self.device_result.to_dict()
+        # set to None if scheduled_for (nullable) is None
+        # and model_fields_set contains the field
+        if self.scheduled_for is None and "scheduled_for" in self.model_fields_set:
+            _dict['scheduledFor'] = None
+
+        # set to None if completed_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.completed_at is None and "completed_at" in self.model_fields_set:
+            _dict['completedAt'] = None
+
+        # set to None if device_result (nullable) is None
+        # and model_fields_set contains the field
+        if self.device_result is None and "device_result" in self.model_fields_set:
+            _dict['deviceResult'] = None
+
         return _dict
 
     @classmethod
